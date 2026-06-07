@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1f4d2e">
+<title>DASH Jumpstart · Week 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf5ec;
+    --paper:#fffdf8;
+    --ink:#22271f;
+    --herb:#1f4d2e;
+    --herb-soft:#2e6b41;
+    --tomato:#c0492f;
+    --tomato-soft:#d9694f;
+    --gold:#c89b3c;
+    --line:#e4dccb;
+    --muted:#7a7466;
+    --shadow:0 1px 2px rgba(34,39,31,.05), 0 8px 24px rgba(34,39,31,.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'DM Sans',system-ui,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.5;
+    background-image:radial-gradient(circle at 12% -5%, rgba(46,107,65,.08), transparent 45%),
+                     radial-gradient(circle at 95% 0%, rgba(192,73,47,.06), transparent 40%);
+    min-height:100vh;
+    padding-bottom:48px;
+  }
+  .wrap{max-width:620px;margin:0 auto;padding:0 18px}
+
+  /* Header */
+  header{padding:34px 0 18px}
+  .kicker{
+    font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--tomato);font-weight:700;margin-bottom:10px
+  }
+  h1{
+    font-family:'Fraunces',serif;font-weight:900;font-size:2.55rem;
+    line-height:1.02;letter-spacing:-.015em;color:var(--herb)
+  }
+  h1 em{font-style:italic;font-weight:500;color:var(--tomato)}
+  .sub{color:var(--muted);margin-top:10px;font-size:.95rem;max-width:46ch}
+
+  /* Tabs */
+  .tabs{display:flex;gap:6px;margin:24px 0 18px;background:rgba(255,253,248,.7);
+    border:1px solid var(--line);border-radius:14px;padding:5px}
+  .tab{flex:1;border:none;background:none;font-family:inherit;cursor:pointer;
+    padding:11px 8px;border-radius:10px;font-weight:600;font-size:.92rem;color:var(--muted);
+    transition:.2s}
+  .tab.active{background:var(--herb);color:#fff;box-shadow:var(--shadow)}
+
+  /* Day pills */
+  .days{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;margin:0 -18px;
+    padding-left:18px;padding-right:18px;scrollbar-width:none}
+  .days::-webkit-scrollbar{display:none}
+  .pill{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);
+    border-radius:13px;padding:10px 15px;cursor:pointer;font-family:inherit;
+    text-align:center;min-width:62px;transition:.18s}
+  .pill .num{font-family:'Fraunces',serif;font-weight:600;font-size:1.35rem;color:var(--herb);line-height:1}
+  .pill .lbl{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+  .pill.active{background:var(--herb);border-color:var(--herb)}
+  .pill.active .num,.pill.active .lbl{color:#fff}
+
+  /* Meal cards */
+  .meals{display:flex;flex-direction:column;gap:14px;animation:rise .35s ease}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;
+    padding:18px 18px 14px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--herb-soft)}
+  .card.snack::before{background:var(--gold)}
+  .card.main::before{background:var(--tomato)}
+  .slot{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:11px}
+  .slot h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.18rem;color:var(--herb);letter-spacing:-.01em}
+  .card.main .slot h3{color:var(--tomato)}
+  .time{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  ul{list-style:none}
+  li{display:flex;gap:11px;align-items:flex-start;padding:7px 0;cursor:pointer;
+    border-top:1px dashed transparent}
+  li+li{border-top-color:var(--line)}
+  .box{flex:0 0 19px;height:19px;margin-top:2px;border:1.8px solid var(--herb-soft);
+    border-radius:6px;display:grid;place-items:center;transition:.15s}
+  .box svg{width:12px;height:12px;opacity:0;transform:scale(.4);transition:.18s}
+  li.done .box{background:var(--herb-soft)}
+  li.done .box svg{opacity:1;transform:scale(1)}
+  li.done .txt{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+  .txt{font-size:.96rem}
+  .badge{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--tomato);border:1px solid var(--tomato-soft);
+    border-radius:6px;padding:1px 6px;margin-left:7px;vertical-align:middle;white-space:nowrap}
+  .opt{font-size:.66rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.1em}
+
+  /* Shopping list */
+  .note{background:rgba(200,155,60,.12);border:1px solid rgba(200,155,60,.4);
+    border-radius:14px;padding:14px 16px;font-size:.85rem;color:#6e5a24;margin-bottom:18px;line-height:1.55}
+  .note b{color:#5a4a1e}
+  .cat{margin-bottom:16px}
+  .cat h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.1rem;color:var(--herb);
+    margin-bottom:6px;display:flex;align-items:center;gap:9px}
+  .cat h3::after{content:"";flex:1;height:1px;background:var(--line)}
+  .shop-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;
+    padding:8px 16px;box-shadow:var(--shadow)}
+
+  footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:30px;line-height:1.6}
+  footer em{font-family:'Fraunces',serif;font-style:italic}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">14-Day Metabolism Jumpstart · Phase 1</div>
+    <h1>DASH <em>Week One</em></h1>
+    <p class="sub">Seven days of menus for the two of you. Tap any item to check it off as you go. Snack labeled <span class="opt">optional</span> can be skipped.</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-view="menu">Daily Menu</button>
+    <button class="tab" data-view="shop">Shopping List</button>
+  </div>
+
+  <!-- MENU VIEW -->
+  <div id="menu">
+    <div class="days" id="dayPills"></div>
+    <div class="meals" id="mealList"></div>
+  </div>
+
+  <!-- SHOP VIEW -->
+  <div id="shop" class="hidden">
+    <div class="note">
+      <b>Heads up:</b> quantities below are roughly one person for the week — double most items for two. Items marked <span class="badge" style="margin:0">recipe</span> come from the book's recipe chapter; check those recipes for any extra ingredients (beans, spices, etc.) not shown on the menu pages.
+    </div>
+    <div id="shopList"></div>
+  </div>
+
+  <footer>
+    <em>Adapted from the 14-Day Phase&nbsp;1 menus for personal use.</em><br>
+    Week 2 (Days 8–14) can be added when you're ready.
+  </footer>
+</div>
+
+<script>
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+
+// kind: 'morning' (breakfast), 'snack', 'main' (lunch/dinner) — drives the accent color
+const SLOTS = [
+  {key:'breakfast', title:'Breakfast',            time:'Morning',     cls:''},
+  {key:'amsnack',   title:'Morning Snack',        time:'Mid-morning', cls:'snack'},
+  {key:'lunch',     title:'Lunch',                time:'Midday',      cls:''},
+  {key:'pmsnack',   title:'Afternoon Snack',      time:'Afternoon',   cls:'snack'},
+  {key:'presnack',  title:'Pre-Dinner Snack',     time:'Optional',    cls:'snack', optional:true},
+  {key:'dinner',    title:'Dinner',               time:'Evening',     cls:'main'},
+];
+
+// r:true marks a starred book recipe
+const DAYS = [
+  { breakfast:[{t:'Hard-boiled eggs (make a batch, store peeled)'},{t:'1–2 slices Canadian bacon'},{t:'6 oz tomato juice, low-sodium'}],
+    amsnack:[{t:'1 stick light cheese'},{t:'Baby carrots'}],
+    lunch:[{t:'Acapulco Tuna Salad',r:true},{t:'Cherry tomatoes'},{t:'Small side salad, Italian or oil & vinegar'},{t:'Infused water w/ orange, or sugar-free gelatin'}],
+    pmsnack:[{t:'4 oz lemon light yogurt (fat-free, no added sugar)'},{t:'18 cashews (≈1 oz)'}],
+    presnack:[{t:'Pepper strips'},{t:'Guacamole (≈¼ cup)'}],
+    dinner:[{t:'Crispy Grilled Chicken',r:true},{t:'1+ cup carrots, broccoli & cauliflower (steamed)'},{t:'Romaine salad w/ Italian dressing'},{t:'Infused water w/ lemon'}] },
+
+  { breakfast:[{t:'Mini omelet: 1–2 eggs + bell pepper / grape tomatoes + veggies (microwave)'},{t:'4–6 oz tomato juice, low-sodium'}],
+    amsnack:[{t:'≈1 oz 2% cheese (e.g. Swiss)'},{t:'6 grape tomatoes'}],
+    lunch:[{t:'2–3 Turkey-Swiss roll-ups (mustard, lettuce)'},{t:'½–1 cup coleslaw'},{t:'Raw snow peas or sugar snap peas'},{t:'Infused water w/ cucumber, +/- sugar-free gelatin'}],
+    pmsnack:[{t:'1 stick light 2% cheese'},{t:'Baby carrots'}],
+    presnack:[{t:'10 peanuts in the shell'}],
+    dinner:[{t:'Roasted sliced turkey'},{t:'Sautéed carrots & onions (1 onion + 8 oz carrots, 1 Tbsp oil, pat of butter)'},{t:'Side salad w/ Italian dressing'},{t:'Infused water w/ lemon, +/- unsweetened gelatin'}] },
+
+  { breakfast:[{t:'Scrambled eggs'},{t:'1–2 slices Canadian bacon'},{t:'4–6 oz diet cranberry juice'}],
+    amsnack:[{t:'4 oz raspberry light yogurt (nonfat, no added sugar)'},{t:'23 almonds (≈1 oz)'}],
+    lunch:[{t:'Fried chicken breast — no skin/coating (cold or warm)'},{t:'Coleslaw'},{t:'Baby carrots'},{t:'Water +/- gelatin without added sugar (optional)'}],
+    pmsnack:[{t:'1–2 slices 2% cheese'},{t:'6 grape tomatoes'}],
+    presnack:[{t:'Pepper strips'},{t:'Guacamole'}],
+    dinner:[{t:'Super-Savory Sliders',r:true},{t:'1 cup broccoli'},{t:'Side salad w/ balsamic dressing'},{t:'Infused water w/ lime, +/- flavored gelatin (no added sugar)'}] },
+
+  { breakfast:[{t:'Turkey-Swiss roll-up (2% Swiss as the wrap, 1–2 oz turkey)'},{t:'4–6 oz tomato juice, low-sodium'}],
+    amsnack:[{t:'2 Tbsp chunky peanut butter'},{t:'8 baby carrots'}],
+    lunch:[{t:'Salad with grilled chicken'},{t:'20 walnuts'},{t:'Water infused w/ rosemary, +/- flavored gelatin (no added sugar)'}],
+    pmsnack:[{t:'1 light string cheese stick'},{t:'Celery sticks'}],
+    presnack:[{t:'Pepper strips'},{t:'Hummus'}],
+    dinner:[{t:'¼ rotisserie chicken (or Stand-up Chicken)',r:true},{t:'1 cup peas (from frozen)'},{t:'Side salad w/ Italian dressing'},{t:'Infused water w/ lemon, +/- flavored gelatin (no added sugar)'}] },
+
+  { breakfast:[{t:'Quick mini-omelet: 1–2 eggs in a microwave-safe cup (≈1 min)'},{t:'Diet cranberry juice, or water infused w/ orange (optional)'}],
+    amsnack:[{t:'1 oz 2% or light cheese'},{t:'Baby carrots'}],
+    lunch:[{t:'2–3 Provolone & roast beef roll-ups (lettuce, mustard or mayo)'},{t:'Italian coleslaw (bagged slaw + grated carrots + red pepper, Italian dressing)'},{t:'Sliced tomato'},{t:'Infused water w/ cucumber, +/- sugar-free gelatin'}],
+    pmsnack:[{t:'4 oz strawberry-banana light yogurt (nonfat, no added sugar)'},{t:'10 cashews'}],
+    presnack:[{t:'20 pistachios in the shell'}],
+    dinner:[{t:'Sautéed Chicken w/ Tomatoes over Haricots Verts',r:true},{t:'Caprese salad (1 oz mozzarella, tomato, 1 Tbsp olive oil + 1 Tbsp balsamic, basil)'},{t:'Infused water w/ basil, +/- flavored gelatin (no added sugar)'}] },
+
+  { breakfast:[{t:'1–2 hard-boiled eggs'},{t:'1 slice Canadian bacon'},{t:'4–6 oz tomato juice, low-sodium'}],
+    amsnack:[{t:'1 oz light cheese'},{t:'Grape tomatoes'}],
+    lunch:[{t:'Salmon salad (canned salmon + mayo + celery / crunchy veggies)'},{t:'Sliced tomato'},{t:'Side salad w/ Italian dressing'},{t:'Infused water w/ lime, +/- flavored gelatin (no added sugar)'}],
+    pmsnack:[{t:'Key lime light yogurt (nonfat, no added sugar)'},{t:'Baby carrots'}],
+    presnack:[{t:'10 peanuts in the shell'}],
+    dinner:[{t:'Stand-up Chicken',r:true},{t:'Creamy Cauliflower Mashed Potatoes',r:true},{t:'Spinach'},{t:'Large tossed salad (iceberg, romaine, tomato, red cabbage, grated carrot, pepper strips)'},{t:'Infused water w/ cucumber, +/- flavored gelatin (no added sugar)'}] },
+
+  { breakfast:[{t:'Hard-boiled egg(s)'},{t:'10 cashews'},{t:'4–6 oz tomato juice, low-sodium'}],
+    amsnack:[{t:'1 light string cheese stick'},{t:'Baby carrots'}],
+    lunch:[{t:'Buffalo chicken salad (grilled chicken + hot sauce over greens)'},{t:'Infused water w/ lemon, +/- flavored gelatin (no added sugar)'}],
+    pmsnack:[{t:'Pineapple upside-down-cake light yogurt (nonfat, no added sugar)'},{t:'10 almonds'}],
+    presnack:[{t:'Celery sticks'},{t:'Guacamole'}],
+    dinner:[{t:'Hearty Extra Veggie Chili — topped w/ light shredded cheese & onions (optional)',r:true},{t:'Black cherry sugar-free Jell-O cup'}] },
+];
+
+const SHOP = [
+  ['Proteins & Deli', [
+    'Eggs (≈1½–2 dozen — used most days)',
+    'Canadian bacon (Days 1, 3, 6)',
+    'Deli/roasted turkey (roll-ups + roasted, Days 2 & 4)',
+    'Roast beef, deli-sliced (Day 5)',
+    'Chicken breasts / grilled chicken (Days 4 & 7)',
+    'Fried chicken breast — buy or make (Day 3)',
+    'Rotisserie chicken (Day 4 option)',
+    'Canned tuna (Day 1)',
+    'Canned salmon (Day 6)',
+    'Chicken for recipes — Crispy Grilled / Sautéed / Stand-up||recipe',
+    'Ground beef for Super-Savory Sliders||recipe',
+    'Hearty Extra Veggie Chili ingredients||recipe',
+  ]],
+  ['Dairy & Cheese', [
+    'Light cheese sticks / light cheese',
+    '2% cheese, incl. Swiss (Days 2, 3, 5)',
+    'Provolone slices (Day 5)',
+    'Fresh mozzarella (Day 5 caprese)',
+    'Light shredded cheese (Day 7 chili)',
+    'Light/nonfat yogurt, no added sugar: lemon, raspberry, strawberry-banana, key lime, pineapple',
+    'Butter (small — Day 2)',
+  ]],
+  ['Produce', [
+    'Baby carrots (most days) + whole carrots for sautéing/grating',
+    'Cherry & grape tomatoes',
+    'Tomatoes, medium (caprese + sliced + salads)',
+    'Broccoli (Days 1, 3)',
+    'Cauliflower (Days 1 + 6 mash)',
+    'Romaine, iceberg & mixed salad greens',
+    'Spinach (Day 6)',
+    'Bell peppers (pepper strips + salads)',
+    'Onions (Days 2 & 7)',
+    'Celery (Days 4, 6, 7)',
+    'Cucumber (infused water + lunches)',
+    'Snow peas / sugar snap peas (Day 2)',
+    'Bagged coleslaw mix (Days 2, 3, 5)',
+    'Red cabbage (Day 6 salad)',
+    'Green beans / haricots verts (Day 5)',
+    'Frozen peas (Day 4)',
+    'Avocado or prepared guacamole (Days 1, 3, 7)',
+    'Hummus (Day 4)',
+    'Lemons, limes, oranges (garnish + infused water)',
+    'Fresh rosemary & basil (Days 4, 5)',
+  ]],
+  ['Nuts & Spreads', [
+    'Cashews (Days 1, 5, 7)',
+    'Almonds (Days 3, 7)',
+    'Walnuts (Day 4)',
+    'Peanuts in the shell (Days 2, 6)',
+    'Pistachios in the shell (Day 5)',
+    'Chunky peanut butter (Day 4)',
+  ]],
+  ['Pantry & Condiments', [
+    'Italian dressing',
+    'Balsamic vinegar / balsamic dressing',
+    'Olive oil + canola oil',
+    'Mustard & mayonnaise',
+    'Hot sauce (Day 7 buffalo chicken)',
+    'Sugar-free / unsweetened gelatin + black-cherry sugar-free Jell-O cups',
+  ]],
+  ['Beverages', [
+    'Tomato juice, low-sodium (Days 1, 2, 4, 6, 7)',
+    'Diet cranberry juice (Days 3, 5)',
+  ]],
+];
+
+// ---- render menu ----
+const dayPills = document.getElementById('dayPills');
+const mealList = document.getElementById('mealList');
+const checked = {}; // session-only state, key = day-slot-index
+let current = 0;
+
+function renderPills(){
+  dayPills.innerHTML = DAYS.map((_,i)=>`
+    <button class="pill ${i===current?'active':''}" data-day="${i}">
+      <div class="num">${i+1}</div><div class="lbl">Day</div>
+    </button>`).join('');
+}
+function renderMeals(){
+  const day = DAYS[current];
+  mealList.innerHTML = SLOTS.map(slot=>{
+    const items = day[slot.key]||[];
+    const lis = items.map((it,idx)=>{
+      const id = `${current}-${slot.key}-${idx}`;
+      const done = checked[id]?'done':'';
+      const badge = it.r?'<span class="badge">recipe</span>':'';
+      return `<li class="${done}" data-id="${id}"><span class="box">${CHECK}</span>
+        <span class="txt">${it.t}${badge}</span></li>`;
+    }).join('');
+    const opt = slot.optional?'<span class="opt">optional</span>':`<span class="time">${slot.time}</span>`;
+    return `<div class="card ${slot.cls}">
+      <div class="slot"><h3>${slot.title}</h3>${opt}</div>
+      <ul>${lis}</ul></div>`;
+  }).join('');
+}
+function refresh(){ renderPills(); renderMeals(); }
+refresh();
+
+dayPills.addEventListener('click',e=>{
+  const b=e.target.closest('.pill'); if(!b) return;
+  current=+b.dataset.day; refresh();
+});
+mealList.addEventListener('click',e=>{
+  const li=e.target.closest('li'); if(!li) return;
+  const id=li.dataset.id; checked[id]=!checked[id];
+  li.classList.toggle('done');
+});
+
+// ---- render shopping ----
+const shopChecked={};
+document.getElementById('shopList').innerHTML = SHOP.map(([cat,items])=>{
+  const lis=items.map((raw,i)=>{
+    const [t,flag]=raw.split('||');
+    const badge=flag==='recipe'?'<span class="badge">recipe</span>':'';
+    return `<li data-id="${cat}-${i}"><span class="box">${CHECK}</span>
+      <span class="txt">${t}${badge}</span></li>`;
+  }).join('');
+  return `<div class="cat"><h3>${cat}</h3><div class="shop-card"><ul>${lis}</ul></div></div>`;
+}).join('');
+document.getElementById('shopList').addEventListener('click',e=>{
+  const li=e.target.closest('li'); if(!li) return;
+  li.classList.toggle('done');
+});
+
+// ---- tabs ----
+document.querySelector('.tabs').addEventListener('click',e=>{
+  const b=e.target.closest('.tab'); if(!b) return;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  b.classList.add('active');
+  const v=b.dataset.view;
+  document.getElementById('menu').classList.toggle('hidden', v!=='menu');
+  document.getElementById('shop').classList.toggle('hidden', v!=='shop');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>
+</body>
+</html>
